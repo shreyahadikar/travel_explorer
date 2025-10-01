@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Travel Explorer</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Dynamic background -->
+  <div class="bg-image" id="bgImage"></div>
+  <div class="bg-overlay" id="bgOverlay"></div>
+
+  <header>
+    <h1>🌍 Travel Explorer</h1>
+    <p>“Plan your journey with breathtaking visuals and live local conditions”</p>
+  </header>
+
+  <div class="search-bar">
+    <input type="text" id="searchInput" placeholder="Enter a destination (e.g., Paris, Tokyo, New York)">
+  </div>
+
+  <div class="suggested">
+    <button onclick="searchDestination('Paris')">Paris</button>
+    <button onclick="searchDestination('Bengaluru')">Bengaluru</button>
+    <button onclick="searchDestination('Chennai')">Chennai</button>
+    <button onclick="searchDestination('Hyderabad')">Hyderabad</button>
+    <button onclick="searchDestination('New York')">New York</button>
+  </div>
+
+  <div class="content">
+    <div id="weather"></div>
+    <div class="gallery" id="gallery"></div>
+    <div id="message" class="message"></div>
+  </div>
+
+  <!-- Modal for fullscreen image -->
+  <div class="modal" id="modal">
+    <button class="close" onclick="closeModal()">✖</button>
+    <button class="prev" onclick="changeImage(-1)">❮</button>
+    <img id="modalImg" src="" alt="Preview">
+    <button class="next" onclick="changeImage(1)">❯</button>
+  </div>
+
+  <footer>
+    Travel Explorer © 2025 | Powered by Unsplash & OpenWeatherMap
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
