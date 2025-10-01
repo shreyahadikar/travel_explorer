@@ -80,7 +80,8 @@ async function searchDestination(query) {
          <p id="placeDescription">Loading description...</p>
         </div>
     `;
- // Fetch description separately (non-blocking)
+
+// Fetch description separately (non-blocking)
 fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(query)}`)
   .then(res => res.json())
   .then(wikiData => {
@@ -89,6 +90,9 @@ fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(qu
 
     if (wikiData && wikiData.extract) {
       descriptionText = wikiData.extract;
+    } else if (wikiData && wikiData.title) {
+      // Try fallback search title
+      wikiUrl = `https://en.wikipedia.org/wiki/${encodeURIComponent(wikiData.title)}`;
     }
 
     if (wikiData && wikiData.content_urls?.desktop?.page) {
@@ -104,6 +108,7 @@ fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(qu
       Description not available. <a href="https://en.wikipedia.org/wiki/${encodeURIComponent(query)}" target="_blank" style="color:#0077ff; text-decoration:none; font-weight:bold;"> Read more →</a>
     `;
   });
+
 
     // Gallery
     currentImages = photoData.results.map(photo => photo.urls.regular);
